@@ -6,9 +6,9 @@ import { createClient, type SupabaseClient } from "@supabase/supabase-js";
  * (enforced by row-level security in the database itself).
  */
 export const SUPABASE_URL =
-  process.env.NEXT_PUBLIC_SUPABASE_URL ?? "https://tzhalzannpoqmwevgzue.supabase.co";
+  process.env.NEXT_PUBLIC_SUPABASE_URL ?? "https://lpulbdkiogtlfhgqsdvl.supabase.co";
 export const SUPABASE_KEY =
-  process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY ?? "sb_publishable_C3GA4oxH_o92QpImJhqpzg_dbAP4AsD";
+  process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY ?? "sb_publishable_bxRdbmWIsaGn9Ojdghz2-w_Z54TMxw3";
 
 /** Set CONTENT_SOURCE=local to use the files in src/content instead of the database. */
 export const useDatabase = process.env.CONTENT_SOURCE !== "local";
