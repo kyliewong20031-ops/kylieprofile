@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Anton, Cormorant_Garamond, Inter, Noto_Sans_SC } from "next/font/google";
+import { Anton, Cormorant_Garamond, Inter } from "next/font/google";
 import { notFound } from "next/navigation";
 import { Footer } from "@/components/Footer";
 import { TopBar } from "@/components/TopBar";
@@ -17,12 +17,8 @@ const serif = Cormorant_Garamond({
 });
 const display = Anton({ subsets: ["latin"], weight: "400", variable: "--font-display", display: "swap" });
 const sans = Inter({ subsets: ["latin"], variable: "--font-sans", display: "swap" });
-const zh = Noto_Sans_SC({
-  weight: ["300", "400", "500", "900"],
-  variable: "--font-zh",
-  display: "swap",
-  preload: false,
-});
+/** Chinese font straight from Google Fonts: it is split so only the characters used are downloaded. */
+const ZH_FONT_CSS = "https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;900&display=swap";
 
 /** Pages refresh at least hourly; saving in /admin refreshes them immediately. */
 export const revalidate = 3600;
@@ -55,7 +51,12 @@ export default async function LangLayout({
   const site = await getSite();
 
   return (
-    <html lang={lang === "zh" ? "zh-CN" : "en"} className={`${display.variable} ${serif.variable} ${sans.variable} ${zh.variable}`}>
+    <html lang={lang === "zh" ? "zh-CN" : "en"} className={`${display.variable} ${serif.variable} ${sans.variable}`}>
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link rel="stylesheet" href={ZH_FONT_CSS} />
+      </head>
       <body className={`lang-${lang}`}>
         <a href="#main" className="skip">
           {t(ui.skip, lang)}

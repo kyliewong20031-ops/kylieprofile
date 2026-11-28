@@ -1,6 +1,7 @@
 /* KYLIE. — bold, playful layout · soft Korean-minimal palette */
 
 :root {
+  --font-zh: "Noto Sans SC";
   --white: #f8f7f4;
   --ivory: #f0eae7;
   --blush: #e9d9d9;

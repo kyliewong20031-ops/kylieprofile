@@ -1,6 +1,7 @@
 /* KYLIE. admin — calm, same palette as the site */
 
 :root {
+  --font-zh: "Noto Sans SC";
   --white: #f8f7f4;
   --paper: #ffffff;
   --ivory: #f0eae7;
