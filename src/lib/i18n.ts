@@ -84,6 +84,12 @@ export const ui = {
   notFound: { en: "this page wandered off.", zh: "这个页面走丢了。" },
   goHome: { en: "back home", zh: "回到首页" },
   photos: { en: "photos", zh: "照片" },
+  scroll: { en: "scroll", zh: "向下滑" },
+  endLine: { en: "that's all, for now.", zh: "今天就先到这里。" },
+  sayHi: { en: "say hi", zh: "来打个招呼" },
+  readDiary: { en: "read my diary", zh: "去看日记" },
+  featured: { en: "lately", zh: "最近" },
+  view: { en: "view all", zh: "看全部" },
 } satisfies Record<string, Localized | Record<string, Localized>>;
 
 export const diaryTypeLabel: Record<DiaryType, Localized> = {

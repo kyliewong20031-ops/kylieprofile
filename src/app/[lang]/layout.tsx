@@ -1,8 +1,8 @@
 import type { Metadata, Viewport } from "next";
-import { Cormorant_Garamond, Inter, Noto_Sans_SC } from "next/font/google";
+import { Anton, Cormorant_Garamond, Inter, Noto_Sans_SC } from "next/font/google";
 import { notFound } from "next/navigation";
 import { Footer } from "@/components/Footer";
-import { Header } from "@/components/Header";
+import { TopBar } from "@/components/TopBar";
 import { getSite } from "@/lib/content";
 import { isLang, LANGS, t, ui } from "@/lib/i18n";
 import { siteUrl } from "@/lib/seo";
@@ -15,9 +15,10 @@ const serif = Cormorant_Garamond({
   variable: "--font-serif",
   display: "swap",
 });
+const display = Anton({ subsets: ["latin"], weight: "400", variable: "--font-display", display: "swap" });
 const sans = Inter({ subsets: ["latin"], variable: "--font-sans", display: "swap" });
 const zh = Noto_Sans_SC({
-  weight: ["300", "400", "500"],
+  weight: ["300", "400", "500", "900"],
   variable: "--font-zh",
   display: "swap",
   preload: false,
@@ -51,12 +52,12 @@ export default async function LangLayout({
   const site = await getSite();
 
   return (
-    <html lang={lang === "zh" ? "zh-CN" : "en"} className={`${serif.variable} ${sans.variable} ${zh.variable}`}>
+    <html lang={lang === "zh" ? "zh-CN" : "en"} className={`${display.variable} ${serif.variable} ${sans.variable} ${zh.variable}`}>
       <body className={`lang-${lang}`}>
         <a href="#main" className="skip">
           {t(ui.skip, lang)}
         </a>
-        <Header lang={lang} />
+        <TopBar lang={lang} instagramUrl={site.instagramUrl} />
         <main id="main">{children}</main>
         <Footer lang={lang} instagramUrl={site.instagramUrl} />
       </body>

@@ -41,7 +41,7 @@ export default async function About({ params }: Props) {
 
       <FadeIn className="section section--tint">
         <div className="section--narrow">
-          <h2 className="section__title">{t(ui.currently, lang)}</h2>
+          <h2 className="display section__title">{t(ui.currently, lang)}</h2>
           <Loving items={loving} lang={lang} />
           <h2 className="small-title">{t(ui.placesList, lang)}</h2>
           <ul className="dots">
