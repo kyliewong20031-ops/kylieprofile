@@ -44,9 +44,12 @@ export default async function Entry({ params }: Props) {
       </div>
 
       <div className="entry__body">
-        {entry.body.map((p, i) => (
-          <p key={i}>{t(p, lang)}</p>
-        ))}
+        {t(entry.body, lang)
+          .split(/\n\s*\n/)
+          .filter((p) => p.trim())
+          .map((p, i) => (
+            <p key={i}>{p}</p>
+          ))}
       </div>
 
       {entry.photos.length > 0 && (

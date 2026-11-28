@@ -37,6 +37,7 @@ export const LIFESTYLE_CATEGORIES = [
 export type LifestyleCategory = (typeof LIFESTYLE_CATEGORIES)[number];
 
 export type DiaryEntry = {
+  id?: string;
   slug: string;
   /** YYYY-MM-DD */
   date: string;
@@ -44,16 +45,18 @@ export type DiaryEntry = {
   lifestyle: LifestyleCategory[];
   title: Localized;
   excerpt: Localized;
-  /** One item per paragraph */
-  body: Localized[];
+  /** Full text; separate paragraphs with a blank line */
+  body: Localized;
   cover: Photo;
   photos: Photo[];
   /** true = sample content, shows a "sample" badge */
   placeholder?: boolean;
+  published?: boolean;
 };
 
 export type GalleryItem = Photo & {
   id: string;
+  position?: number;
   caption?: Localized;
   date?: string;
 };
@@ -61,6 +64,7 @@ export type GalleryItem = Photo & {
 export type LovingKind = "music" | "cafe" | "book" | "beauty" | "fashion" | "inspo";
 
 export type LovingItem = {
+  id?: string;
   kind: LovingKind;
   name: Localized;
   note?: Localized;

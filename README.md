@@ -12,29 +12,34 @@ npm run dev
 
 Then open http://localhost:3000.
 
-## Changing content (phase 1, before the admin page)
+## Editing content: the admin page
 
-All content lives in `src/content/`. Every text has an `en` and a `zh` version. If one is left empty, the other language is shown.
+Open **`/admin`** on the site and sign in. Everything is saved in Supabase (project `kylie-website`), and the public site updates right after you save.
 
-| What | File |
+| Tab | What you can do |
 |---|---|
-| Hero photo, portrait, intros, interests, Instagram link | `src/content/site.ts` |
-| Diary entries | `src/content/diary.ts` |
-| Gallery photos | `src/content/gallery.ts` |
-| Currently loving | `src/content/loving.ts` |
+| 日记 (Diary) | Write, edit and delete entries; save drafts; publish; preview; upload a cover and more photos |
+| 相册 (Gallery) | Upload many photos at once, add captions and dates, drag to reorder, delete |
+| 最近喜欢 (Currently loving) | Add, edit, reorder and delete items |
+| 首页 & 关于我 | Home photo and intro, portrait, about text, interests, places, Instagram link |
 
-**To replace a photo:**
+Photos are resized in the browser before upload (max 2000px, WebP), so the pages stay fast.
 
-1. Put the image in `public/images/`, e.g. `public/images/hero.jpg`.
-2. Set `src: "/images/hero.jpg"` on that photo.
-3. Set `ratio` to its shape: `4 / 5` for portrait, `3 / 2` for landscape, `1` for square.
+**Who can edit:** only emails listed in the `admin_users` table. Row-level security in the database enforces this. Visitors can only read published content.
 
-Next.js resizes and optimises the image automatically.
+**First login:** in the Supabase dashboard → *Authentication → Users → Add user → Create new user*, enter the admin email and a password, and tick *Auto Confirm User*.
 
-**To add a diary entry:** copy one block in `diary.ts`, then give it a new `slug` (this becomes the URL) and a `date`. Remove `placeholder: true` from it.
+### Without the database
 
-**Instagram:** set `instagramUrl` in `site.ts`. The link stays hidden while this is empty.
+Set `CONTENT_SOURCE=local` to use the sample files in `src/content/` instead of Supabase.
 
-## Phase 2
+## Project structure
 
-An admin page at `/admin` backed by Supabase. `src/lib/content.ts` is the only file that will switch from local files to the database.
+| Path | What |
+|---|---|
+| `src/app/[lang]/` | Public pages (`/` English, `/zh` Chinese) |
+| `src/app/admin/` | Admin page |
+| `src/app/api/revalidate/` | Refreshes the public pages after a save (admin only) |
+| `src/components/admin/` | Admin editors |
+| `src/lib/content.ts` | Where the public pages read content |
+| `src/lib/supabase.ts` | Supabase connection (the publishable key is meant to be public) |

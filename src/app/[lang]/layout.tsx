@@ -24,6 +24,9 @@ const zh = Noto_Sans_SC({
   preload: false,
 });
 
+/** Pages refresh at least hourly; saving in /admin refreshes them immediately. */
+export const revalidate = 3600;
+
 export function generateStaticParams() {
   return LANGS.map((lang) => ({ lang }));
 }
