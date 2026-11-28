@@ -11,7 +11,7 @@
 |---|---|
 | 网站名 | **KYLIE.** |
 | 定位 | 韩系极简风的个人生活日记，不是商业网红页、简历或网店 |
-| 主标语 | **hello, it's kylie!** |
+| 主标语 | **Hello, it's Kylie!** |
 | 副标语 | little moments, everyday stories & everything I love. / 记录小日常、生活故事和我喜欢的一切 |
 | 小字 | welcome to my little corner of the internet ♡ |
 | 语言 | 中英双语 |
@@ -115,7 +115,7 @@
 │ KYLIE.        HOME  ABOUT  MY DIARY  LIFESTYLE  GALLERY  EN/中 │
 ├──────────────────────────────────────────────────────┤
 │                                                      │
-│   ┌─────────────────────┐    hello, it's kylie!      │
+│   ┌─────────────────────┐    Hello, it's Kylie!      │
 │   │                     │    little moments,         │
 │   │   [ 主视觉大照片 ]    │    everyday stories &      │
 │   │                     │    everything I love.      │
@@ -255,12 +255,23 @@
 
 ---
 
-## 10. 待确认事项（请回复）
+## 10. 已确认决定（2026-11-28）
 
-1. **搭建方式：** A（Next.js + Supabase，推荐）还是 B（Astro + Decap CMS）？
-2. **双语做法：** `EN / 中` 切换（推荐），还是同页混排？
-3. **网址：** 先用免费网址（例如 `kylie.vercel.app`），还是你已经有或者想买自己的域名？
-4. **中文风格：** 简体还是繁体？
-5. **要不要加一点韩文小字**作为点缀（例如 `안녕`、`일상`）？
-6. 配色、字体、页面结构有没有想改的？
-7. **有没有喜欢的参考网站 / Instagram / Pinterest 图**？可以直接发给我。
+| 事项 | 决定 |
+|---|---|
+| 主标语 | **Hello, it's Kylie!** |
+| 搭建方式 | **方案 A**：Next.js + Supabase + Vercel |
+| 双语 | `EN / 中` 切换，英文 `/`，中文 `/zh` |
+| 网址 | 先用免费的 Vercel 网址 |
+| 中文 | 简体 |
+| 韩文点缀 | 不加 |
+| 配色 / 字体 / 页面结构 | 按本策划书执行 |
+
+---
+
+## 11. 进度
+
+- [x] 阶段 1 + 2：前台 5 个页面、中英切换、相册放大、手机版（先用占位图和占位文字）
+- [ ] 阶段 3：填入 Kylie 的照片和文字
+- [ ] 阶段 4：Admin Page（Supabase）
+- [ ] 阶段 5：部署到 Vercel
