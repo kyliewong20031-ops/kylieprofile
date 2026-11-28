@@ -122,6 +122,7 @@ function Login({ notify }: { notify: Notify }) {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [busy, setBusy] = useState(false);
+  const [firstTime, setFirstTime] = useState(false);
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -137,6 +138,8 @@ function Login({ notify }: { notify: Notify }) {
     if (error) return notify(errorText(error), "error");
     notify("重设密码的邮件已经寄出，请去邮箱看看", "ok");
   };
+
+  if (firstTime) return <FirstTime notify={notify} onBack={() => setFirstTime(false)} />;
 
   return (
     <form className="card login" onSubmit={submit}>
@@ -162,6 +165,80 @@ function Login({ notify }: { notify: Notify }) {
       </button>
       <button type="button" className="linkbtn" onClick={forgot}>
         忘记密码？
+      </button>
+      <button type="button" className="linkbtn" onClick={() => setFirstTime(true)}>
+        第一次使用？设定密码
+      </button>
+    </form>
+  );
+}
+
+/** First-time setup: the owner chooses her own password (it goes straight from the browser to Supabase). */
+function FirstTime({ notify, onBack }: { notify: Notify; onBack: () => void }) {
+  const sb = browserClient();
+  const [email, setEmail] = useState("");
+  const [pw, setPw] = useState("");
+  const [pw2, setPw2] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [sent, setSent] = useState(false);
+
+  const submit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (pw.length < 8) return notify("密码至少 8 个字", "error");
+    if (pw !== pw2) return notify("两次输入的密码不一样", "error");
+    setBusy(true);
+    const { data, error } = await sb.auth.signUp({
+      email: email.trim(),
+      password: pw,
+      options: { emailRedirectTo: `${location.origin}/admin` },
+    });
+    setBusy(false);
+    if (error) return notify(errorText(error), "error");
+    if (data.session) return notify("密码设定好了，欢迎 ♡", "ok");
+    // Supabase hides whether an account already exists: such a response has no identities.
+    if (data.user && data.user.identities?.length === 0)
+      return notify("这个邮箱已经有账号了，请直接登录，或者用「忘记密码」重设", "error");
+    setSent(true);
+  };
+
+  if (sent)
+    return (
+      <div className="card login">
+        <h1>快好了 ♡</h1>
+        <p>
+          确认邮件已经寄到 <b>{email.trim()}</b>。请打开邮件，点里面的确认链接。
+        </p>
+        <p className="muted small">
+          点完之后，如果打开的页面显示错误也没关系，确认已经完成了。回到这里，用刚才设定的密码登录就可以。
+        </p>
+        <button type="button" className="btn btn--ink btn--block" onClick={onBack}>
+          回到登录
+        </button>
+      </div>
+    );
+
+  return (
+    <form className="card login" onSubmit={submit}>
+      <p className="login__brand">KYLIE.</p>
+      <h1>设定你的密码</h1>
+      <p className="muted small">只有网站管理员的邮箱可以编辑网站。</p>
+      <label className="f">
+        <span className="f__label">邮箱</span>
+        <input className="input" type="email" autoComplete="email" required value={email} onChange={(e) => setEmail(e.target.value)} />
+      </label>
+      <label className="f">
+        <span className="f__label">密码（至少 8 个字）</span>
+        <input className="input" type="password" autoComplete="new-password" required value={pw} onChange={(e) => setPw(e.target.value)} />
+      </label>
+      <label className="f">
+        <span className="f__label">再输入一次密码</span>
+        <input className="input" type="password" autoComplete="new-password" required value={pw2} onChange={(e) => setPw2(e.target.value)} />
+      </label>
+      <button type="submit" className="btn btn--ink btn--block" disabled={busy}>
+        {busy ? "处理中…" : "设定密码"}
+      </button>
+      <button type="button" className="linkbtn" onClick={onBack}>
+        ← 回到登录
       </button>
     </form>
   );
