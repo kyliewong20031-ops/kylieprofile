@@ -3,6 +3,8 @@
 Kylie's Korean-minimal personal lifestyle diary. Next.js · bilingual (English at `/`, 简体中文 at `/zh`).
 The full plan is in [WEBSITE_PLAN.md](./WEBSITE_PLAN.md).
 
+**Live:** https://kylieprofile-kylie-8458.vercel.app · admin at `/admin`. Every push to the default branch redeploys on Vercel.
+
 ## Run locally
 
 ```bash

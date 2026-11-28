@@ -10,8 +10,8 @@ export function Badge({ className = "" }: { className?: string }) {
           <path id={`bp${id}`} d="M50,50 m-36,0 a36,36 0 1,1 72,0 a36,36 0 1,1 -72,0" />
         </defs>
         <text>
-          <textPath href={`#bp${id}`} startOffset="0">
-            KYLIE · LITTLE MOMENTS · EVERYDAY STORIES ·
+          <textPath href={`#bp${id}`} startOffset="0" textLength="224" lengthAdjust="spacing">
+            KYLIE · LITTLE MOMENTS · EVERYDAY ·
           </textPath>
         </text>
       </svg>

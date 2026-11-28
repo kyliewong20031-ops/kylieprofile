@@ -129,6 +129,7 @@ a {
 }
 .login {
   margin: 12vh auto;
+  width: calc(100% - 32px);
   display: flex;
   flex-direction: column;
   gap: 4px;

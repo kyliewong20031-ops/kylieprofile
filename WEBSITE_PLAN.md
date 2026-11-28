@@ -276,4 +276,4 @@
 - [x] 阶段 1 + 2：前台 5 个页面、中英切换、相册放大、手机版（先用占位图和占位文字）
 - [ ] 阶段 3：填入 Kylie 的照片和文字
 - [x] 阶段 4：Admin Page（Supabase 项目 kylie-website；`/admin`）
-- [ ] 阶段 5：部署到 Vercel
+- [x] 阶段 5：部署到 Vercel：https://kylieprofile-kylie-8458.vercel.app（后台：/admin）
